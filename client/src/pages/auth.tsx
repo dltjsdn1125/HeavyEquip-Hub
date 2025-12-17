@@ -6,7 +6,7 @@ import { Card, CardHeader } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Link, useLocation } from "wouter";
-import { User, Building2 } from "lucide-react";
+import { User, Building2, Lock } from "lucide-react";
 import { useAuth } from "@/lib/use-auth";
 import { useState } from "react";
 import { useToast } from "@/hooks/use-toast";
@@ -15,23 +15,34 @@ export default function AuthPage() {
   const [location, setLocation] = useLocation();
   const { login } = useAuth();
   const { toast } = useToast();
-  const [userType, setUserType] = useState<'individual' | 'dealer'>('individual');
+  const [userType, setUserType] = useState<'individual' | 'dealer' | 'admin'>('individual');
+  const [email, setEmail] = useState("user@example.com");
 
   const handleLogin = (e: React.FormEvent) => {
     e.preventDefault();
-    // Mock login logic
-    login(userType);
-    toast({
-      title: "로그인 성공",
-      description: "환영합니다!",
-    });
-    setLocation('/my-page');
+    
+    // Simple mock logic to detect admin
+    if (email.includes("admin")) {
+      login('admin');
+      toast({
+        title: "관리자 로그인",
+        description: "관리자 계정으로 접속했습니다.",
+      });
+      setLocation('/admin');
+    } else {
+      login('individual'); // Default to individual for mock
+      toast({
+        title: "로그인 성공",
+        description: "환영합니다!",
+      });
+      setLocation('/my-page');
+    }
   };
 
   const handleSignup = (e: React.FormEvent) => {
     e.preventDefault();
     // Mock signup logic
-    login(userType);
+    login(userType as 'individual' | 'dealer');
     toast({
       title: "가입 완료",
       description: "회원가입이 완료되어 자동 로그인되었습니다.",
@@ -71,7 +82,13 @@ export default function AuthPage() {
                 <form className="space-y-4" onSubmit={handleLogin}>
                   <div className="space-y-2">
                     <Label htmlFor="email">이메일</Label>
-                    <Input id="email" type="email" placeholder="name@example.com" defaultValue="user@example.com" />
+                    <Input 
+                      id="email" 
+                      type="email" 
+                      placeholder="name@example.com" 
+                      value={email}
+                      onChange={(e) => setEmail(e.target.value)}
+                    />
                   </div>
                   <div className="space-y-2">
                     <Label htmlFor="password">비밀번호</Label>
@@ -81,7 +98,10 @@ export default function AuthPage() {
                     로그인
                   </Button>
                   <div className="text-center text-xs text-slate-500 mt-4">
-                    <a href="#" className="hover:text-primary hover:underline">비밀번호를 잊으셨나요?</a>
+                    <p className="mb-2">테스트 계정:</p>
+                    <span className="cursor-pointer hover:text-primary hover:underline mx-2" onClick={() => setEmail("user@example.com")}>일반회원</span>
+                    <span className="cursor-pointer hover:text-primary hover:underline mx-2" onClick={() => setEmail("dealer@example.com")}>딜러회원</span>
+                    <span className="cursor-pointer hover:text-primary hover:underline mx-2" onClick={() => setEmail("admin@example.com")}>관리자</span>
                   </div>
                 </form>
               </TabsContent>
@@ -143,12 +163,6 @@ export default function AuthPage() {
             </Tabs>
           </CardHeader>
         </Card>
-        
-        <div className="text-center space-y-2">
-             <div onClick={() => { login('admin'); setLocation('/admin'); }} className="cursor-pointer text-xs text-slate-400 hover:text-slate-600">
-               관리자 계정으로 로그인 (데모)
-             </div>
-        </div>
       </div>
     </div>
   );
