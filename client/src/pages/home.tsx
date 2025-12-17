@@ -66,22 +66,22 @@ export default function Home() {
         <div className="container mx-auto px-4 max-w-7xl">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 text-center bg-white/70 backdrop-blur-lg border border-white/40 shadow-xl rounded-2xl p-8">
             <div className="flex flex-col items-center gap-2 p-4 border-b md:border-b-0 md:border-r border-slate-200/50 last:border-0">
-              <div className="bg-gradient-to-br from-orange-100 to-orange-50 p-4 rounded-full text-orange-600 mb-2 shadow-sm">
-                <TrendingUp className="w-8 h-8" />
+              <div className="p-4 rounded-full bg-slate-50 text-slate-800 mb-2 shadow-sm border border-slate-100">
+                <TrendingUp className="w-8 h-8 stroke-[1.5]" />
               </div>
               <h3 className="font-bold text-xl text-slate-800">실시간 시세 데이터</h3>
               <p className="text-slate-600 text-sm font-medium">빅데이터 기반의 정확한 시세 정보 제공</p>
             </div>
             <div className="flex flex-col items-center gap-2 p-4 border-b md:border-b-0 md:border-r border-slate-200/50 last:border-0">
-              <div className="bg-gradient-to-br from-blue-100 to-blue-50 p-4 rounded-full text-blue-600 mb-2 shadow-sm">
-                <ShieldCheck className="w-8 h-8" />
+              <div className="p-4 rounded-full bg-slate-50 text-slate-800 mb-2 shadow-sm border border-slate-100">
+                <ShieldCheck className="w-8 h-8 stroke-[1.5]" />
               </div>
               <h3 className="font-bold text-xl text-slate-800">검증된 딜러</h3>
               <p className="text-slate-600 text-sm font-medium">철저한 심사를 통과한 인증 딜러</p>
             </div>
             <div className="flex flex-col items-center gap-2 p-4">
-              <div className="bg-gradient-to-br from-green-100 to-green-50 p-4 rounded-full text-green-600 mb-2 shadow-sm">
-                <Truck className="w-8 h-8" />
+              <div className="p-4 rounded-full bg-slate-50 text-slate-800 mb-2 shadow-sm border border-slate-100">
+                <Truck className="w-8 h-8 stroke-[1.5]" />
               </div>
               <h3 className="font-bold text-xl text-slate-800">안전한 직거래</h3>
               <p className="text-slate-600 text-sm font-medium">개인 간 거래도 안전하게 지원</p>
