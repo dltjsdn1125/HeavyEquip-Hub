@@ -24,8 +24,12 @@ export function Layout({ children }: { children: React.ReactNode }) {
             <span>제휴 문의</span>
           </div>
           <div className="flex gap-4">
-            <span className="cursor-pointer hover:text-white transition-colors">로그인</span>
-            <span className="cursor-pointer hover:text-white transition-colors">회원가입</span>
+            <Link href="/auth">
+              <span className="cursor-pointer hover:text-white transition-colors">로그인</span>
+            </Link>
+            <Link href="/auth">
+               <span className="cursor-pointer hover:text-white transition-colors">회원가입</span>
+            </Link>
             <span className="flex items-center gap-1 cursor-pointer hover:text-white transition-colors">
               <Globe className="w-3 h-3" /> KRW
             </span>
@@ -89,7 +93,9 @@ export function Layout({ children }: { children: React.ReactNode }) {
                     <Link href="/sell">
                       <Button className="w-full font-bold">내 차 팔기</Button>
                     </Link>
-                    <Button variant="outline" className="w-full">로그인</Button>
+                    <Link href="/auth">
+                      <Button variant="outline" className="w-full">로그인</Button>
+                    </Link>
                   </div>
                 </nav>
               </SheetContent>

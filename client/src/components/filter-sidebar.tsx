@@ -62,6 +62,10 @@ export function FilterSidebar() {
                 <span>0원</span>
                 <span>5억원+</span>
               </div>
+              <div className="flex items-center space-x-2 pt-2">
+                <Checkbox id="negotiable" />
+                <Label htmlFor="negotiable" className="font-medium cursor-pointer">가격 협의 가능만 보기</Label>
+              </div>
             </div>
           </AccordionContent>
         </AccordionItem>

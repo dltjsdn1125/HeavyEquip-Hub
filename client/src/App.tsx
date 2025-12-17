@@ -9,6 +9,9 @@ import SearchPage from "@/pages/search";
 import ProductDetail from "@/pages/product";
 import SellPage from "@/pages/sell";
 import CommunityPage from "@/pages/community";
+import AuthPage from "@/pages/auth";
+import MyPage from "@/pages/my-page";
+import AdminPage from "@/pages/admin";
 
 function Router() {
   return (
@@ -18,6 +21,9 @@ function Router() {
       <Route path="/product/:id" component={ProductDetail} />
       <Route path="/sell" component={SellPage} />
       <Route path="/community" component={CommunityPage} />
+      <Route path="/auth" component={AuthPage} />
+      <Route path="/my-page" component={MyPage} />
+      <Route path="/admin" component={AdminPage} />
       <Route component={NotFound} />
     </Switch>
   );
