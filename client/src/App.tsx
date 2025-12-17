@@ -12,6 +12,7 @@ import CommunityPage from "@/pages/community";
 import AuthPage from "@/pages/auth";
 import MyPage from "@/pages/my-page";
 import AdminPage from "@/pages/admin";
+import MarketPricePage from "@/pages/market-price";
 
 function Router() {
   return (
@@ -24,6 +25,7 @@ function Router() {
       <Route path="/auth" component={AuthPage} />
       <Route path="/my-page" component={MyPage} />
       <Route path="/admin" component={AdminPage} />
+      <Route path="/market-price" component={MarketPricePage} />
       <Route component={NotFound} />
     </Switch>
   );

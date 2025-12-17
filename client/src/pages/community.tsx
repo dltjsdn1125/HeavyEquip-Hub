@@ -3,7 +3,7 @@ import { POSTS } from "@/lib/mock-data";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Card, CardContent } from "@/components/ui/card";
-import { MessageSquare, ThumbsUp, Eye, Search, Edit3 } from "lucide-react";
+import { MessageSquare, ThumbsUp, Eye, Search, Edit3, X } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { useState } from "react";
 import { cn } from "@/lib/utils";
@@ -12,12 +12,16 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useToast } from "@/hooks/use-toast";
+import { Separator } from "@/components/ui/separator";
 
 export default function CommunityPage() {
   const [activeCategory, setActiveCategory] = useState<string>("all");
   const [searchQuery, setSearchQuery] = useState("");
   const { toast } = useToast();
   const [isWriteOpen, setIsWriteOpen] = useState(false);
+  
+  // State for Post Detail Modal
+  const [selectedPost, setSelectedPost] = useState<typeof POSTS[0] | null>(null);
 
   const filteredPosts = POSTS.filter(post => {
     const matchesCategory = activeCategory === "all" || post.category === activeCategory;
@@ -32,6 +36,7 @@ export default function CommunityPage() {
     { id: "price", label: "시세문의" },
     { id: "maintenance", label: "정비/부품" },
     { id: "jobs", label: "구인/구직" },
+    { id: "notice", label: "공지사항" },
   ];
 
   const handleSubmitPost = (e: React.FormEvent) => {
@@ -41,6 +46,16 @@ export default function CommunityPage() {
       title: "게시글 등록 완료",
       description: "새로운 글이 등록되었습니다.",
     });
+  };
+  
+  const handleTagClick = (tag: string) => {
+      // Clean tag string if it has hash
+      const cleanTag = tag.replace('#', '');
+      setSearchQuery(cleanTag);
+      toast({
+          title: "태그 검색",
+          description: `'${cleanTag}' 태그로 검색되었습니다.`
+      });
   };
 
   return (
@@ -128,7 +143,7 @@ export default function CommunityPage() {
                 <h3 className="font-bold mb-3 text-sm">인기 태그</h3>
                 <div className="flex flex-wrap gap-2">
                   {["#굴삭기", "#6W", "#현대", "#유압펌프", "#요소수", "#단가표"].map(tag => (
-                    <Badge key={tag} variant="secondary" className="cursor-pointer hover:bg-slate-200">
+                    <Badge key={tag} variant="secondary" className="cursor-pointer hover:bg-slate-200 transition-colors" onClick={() => handleTagClick(tag)}>
                       {tag}
                     </Badge>
                   ))}
@@ -152,7 +167,7 @@ export default function CommunityPage() {
               <div className="space-y-4">
                 {filteredPosts.length > 0 ? (
                   filteredPosts.map((post) => (
-                    <Card key={post.id} className="hover:border-primary/50 transition-colors cursor-pointer group" onClick={() => toast({ title: "상세 보기", description: "게시글 상세 페이지로 이동합니다. (데모)" })}>
+                    <Card key={post.id} className="hover:border-primary/50 transition-colors cursor-pointer group" onClick={() => setSelectedPost(post)}>
                       <CardContent className="p-6">
                         <div className="flex items-start justify-between">
                           <div className="flex-1 min-w-0 mr-4">
@@ -191,6 +206,83 @@ export default function CommunityPage() {
             </div>
           </div>
         </div>
+
+        {/* Post Detail Dialog (Mock) */}
+        <Dialog open={!!selectedPost} onOpenChange={(open) => !open && setSelectedPost(null)}>
+            <DialogContent className="sm:max-w-[700px] h-[80vh] flex flex-col p-0 gap-0 overflow-hidden">
+                {selectedPost && (
+                    <>
+                        <DialogHeader className="p-6 pb-2 border-b">
+                             <div className="flex items-center gap-2 mb-2">
+                                <Badge variant="outline" className="bg-slate-50">{selectedPost.tag}</Badge>
+                                <span className="text-xs text-slate-500">{selectedPost.date}</span>
+                            </div>
+                            <DialogTitle className="text-xl leading-snug">{selectedPost.title}</DialogTitle>
+                            <DialogDescription className="flex justify-between items-center mt-2">
+                                <span>작성자: {selectedPost.author}</span>
+                                <span className="flex items-center gap-4 text-xs">
+                                    <span className="flex items-center gap-1"><Eye className="w-3 h-3"/> {selectedPost.views}</span>
+                                    <span className="flex items-center gap-1"><MessageSquare className="w-3 h-3"/> {selectedPost.comments}</span>
+                                </span>
+                            </DialogDescription>
+                        </DialogHeader>
+                        
+                        <div className="flex-1 overflow-y-auto p-6 bg-slate-50/50">
+                            <div className="prose max-w-none mb-12">
+                                <p>안녕하세요, {selectedPost.author}입니다.</p>
+                                <p>이 게시글은 커뮤니티 기능 테스트를 위한 목업 데이터입니다.</p>
+                                <p>실제 서비스에서는 사용자가 작성한 본문 내용이 이곳에 표시됩니다.</p>
+                                <br />
+                                <p>중장비 거래나 정보 공유에 대해 궁금한 점이 있으시면 댓글로 남겨주세요.</p>
+                                <p>감사합니다.</p>
+                            </div>
+
+                            <Separator className="my-8" />
+
+                            {/* Comments Mock */}
+                            <div className="space-y-6">
+                                <h4 className="font-bold text-sm">댓글 {selectedPost.comments}개</h4>
+                                <div className="space-y-4">
+                                    {[...Array(selectedPost.comments > 3 ? 3 : selectedPost.comments)].map((_, i) => (
+                                        <div key={i} className="flex gap-3">
+                                            <div className="w-8 h-8 rounded-full bg-slate-200 flex items-center justify-center text-xs font-bold text-slate-500">
+                                                U{i+1}
+                                            </div>
+                                            <div className="flex-1 bg-white p-3 rounded-lg border border-slate-100 shadow-sm">
+                                                <div className="flex justify-between items-center mb-1">
+                                                    <span className="text-sm font-bold">사용자{i+1}</span>
+                                                    <span className="text-xs text-slate-400">1시간 전</span>
+                                                </div>
+                                                <p className="text-sm text-slate-600">좋은 정보 감사합니다! 도움이 많이 되네요.</p>
+                                            </div>
+                                        </div>
+                                    ))}
+                                </div>
+                                <div className="flex gap-2 mt-4">
+                                    <Input placeholder="댓글을 입력하세요..." />
+                                    <Button size="sm">등록</Button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <DialogFooter className="p-4 border-t bg-white">
+                            <div className="flex w-full justify-between items-center">
+                                <Button variant="ghost" size="sm" className="text-slate-500" onClick={() => toast({ title: "신고 접수", description: "게시글을 신고하였습니다." })}>
+                                    <span className="text-xs">신고하기</span>
+                                </Button>
+                                <div className="flex gap-2">
+                                    <Button variant="outline" onClick={() => setSelectedPost(null)}>닫기</Button>
+                                    <Button className="gap-2" onClick={() => toast({ title: "좋아요", description: "이 글을 추천했습니다." })}>
+                                        <ThumbsUp className="w-4 h-4" /> 추천
+                                    </Button>
+                                </div>
+                            </div>
+                        </DialogFooter>
+                    </>
+                )}
+            </DialogContent>
+        </Dialog>
+
       </div>
     </Layout>
   );
