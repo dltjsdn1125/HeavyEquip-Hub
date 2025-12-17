@@ -16,21 +16,21 @@ export default function AuthPage() {
   const { login } = useAuth();
   const { toast } = useToast();
   const [userType, setUserType] = useState<'individual' | 'dealer' | 'admin'>('individual');
+  const [loginType, setLoginType] = useState<'individual' | 'dealer' | 'admin'>('individual');
   const [email, setEmail] = useState("user@example.com");
 
   const handleLogin = (e: React.FormEvent) => {
     e.preventDefault();
     
-    // Simple mock logic to detect admin
-    if (email.includes("admin")) {
-      login('admin');
+    login(loginType);
+    
+    if (loginType === 'admin') {
       toast({
         title: "관리자 로그인",
         description: "관리자 계정으로 접속했습니다.",
       });
       setLocation('/admin');
     } else {
-      login('individual'); // Default to individual for mock
       toast({
         title: "로그인 성공",
         description: "환영합니다!",
@@ -42,12 +42,19 @@ export default function AuthPage() {
   const handleSignup = (e: React.FormEvent) => {
     e.preventDefault();
     // Mock signup logic
-    login(userType as 'individual' | 'dealer');
+    login(userType);
     toast({
       title: "가입 완료",
       description: "회원가입이 완료되어 자동 로그인되었습니다.",
     });
     setLocation('/my-page');
+  };
+
+  const setTestAccount = (type: 'individual' | 'dealer' | 'admin') => {
+    setLoginType(type);
+    if (type === 'admin') setEmail('admin@example.com');
+    else if (type === 'dealer') setEmail('dealer@example.com');
+    else setEmail('user@example.com');
   };
 
   return (
@@ -80,6 +87,28 @@ export default function AuthPage() {
               
               <TabsContent value="login">
                 <form className="space-y-4" onSubmit={handleLogin}>
+                  <div className="space-y-3 mb-4">
+                    <Label className="text-sm text-slate-500">로그인 유형</Label>
+                    <RadioGroup 
+                      value={loginType} 
+                      onValueChange={(val) => setLoginType(val as any)} 
+                      className="flex gap-4"
+                    >
+                      <div className="flex items-center space-x-2">
+                        <RadioGroupItem value="individual" id="login-individual" />
+                        <Label htmlFor="login-individual" className="cursor-pointer">개인</Label>
+                      </div>
+                      <div className="flex items-center space-x-2">
+                        <RadioGroupItem value="dealer" id="login-dealer" />
+                        <Label htmlFor="login-dealer" className="cursor-pointer">딜러</Label>
+                      </div>
+                      <div className="flex items-center space-x-2">
+                        <RadioGroupItem value="admin" id="login-admin" />
+                        <Label htmlFor="login-admin" className="cursor-pointer font-bold text-slate-700">관리자</Label>
+                      </div>
+                    </RadioGroup>
+                  </div>
+
                   <div className="space-y-2">
                     <Label htmlFor="email">이메일</Label>
                     <Input 
@@ -98,10 +127,10 @@ export default function AuthPage() {
                     로그인
                   </Button>
                   <div className="text-center text-xs text-slate-500 mt-4">
-                    <p className="mb-2">테스트 계정:</p>
-                    <span className="cursor-pointer hover:text-primary hover:underline mx-2" onClick={() => setEmail("user@example.com")}>일반회원</span>
-                    <span className="cursor-pointer hover:text-primary hover:underline mx-2" onClick={() => setEmail("dealer@example.com")}>딜러회원</span>
-                    <span className="cursor-pointer hover:text-primary hover:underline mx-2" onClick={() => setEmail("admin@example.com")}>관리자</span>
+                    <p className="mb-2">테스트 계정 선택:</p>
+                    <span className="cursor-pointer hover:text-primary hover:underline mx-2" onClick={() => setTestAccount('individual')}>[개인]</span>
+                    <span className="cursor-pointer hover:text-primary hover:underline mx-2" onClick={() => setTestAccount('dealer')}>[딜러]</span>
+                    <span className="cursor-pointer hover:text-primary hover:underline mx-2" onClick={() => setTestAccount('admin')}>[관리자]</span>
                   </div>
                 </form>
               </TabsContent>
