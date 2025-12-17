@@ -1,12 +1,23 @@
 import { Link, useLocation } from "wouter";
-import { Search, User, Menu, PlusCircle, Globe } from "lucide-react";
+import { Search, User, Menu, PlusCircle, Globe, LogOut } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { useState } from "react";
+import { useAuth } from "@/lib/use-auth";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 
 export function Layout({ children }: { children: React.ReactNode }) {
   const [location] = useLocation();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const { user, logout } = useAuth();
 
   const navItems = [
     { label: "매물 검색", href: "/search" },
@@ -23,14 +34,23 @@ export function Layout({ children }: { children: React.ReactNode }) {
             <span>고객센터: 1588-0000</span>
             <span>제휴 문의</span>
           </div>
-          <div className="flex gap-4">
-            <Link href="/auth">
-              <span className="cursor-pointer hover:text-white transition-colors">로그인</span>
-            </Link>
-            <Link href="/auth">
-               <span className="cursor-pointer hover:text-white transition-colors">회원가입</span>
-            </Link>
-            <span className="flex items-center gap-1 cursor-pointer hover:text-white transition-colors">
+          <div className="flex gap-4 items-center">
+            {user ? (
+               <>
+                <span className="font-bold text-white">{user.name}님 환영합니다</span>
+                <span className="cursor-pointer hover:text-white transition-colors" onClick={() => logout()}>로그아웃</span>
+               </>
+            ) : (
+              <>
+                <Link href="/auth">
+                  <span className="cursor-pointer hover:text-white transition-colors">로그인</span>
+                </Link>
+                <Link href="/auth">
+                   <span className="cursor-pointer hover:text-white transition-colors">회원가입</span>
+                </Link>
+              </>
+            )}
+            <span className="flex items-center gap-1 cursor-pointer hover:text-white transition-colors ml-2">
               <Globe className="w-3 h-3" /> KRW
             </span>
           </div>
@@ -71,6 +91,49 @@ export function Layout({ children }: { children: React.ReactNode }) {
                   내 차 팔기
                 </Button>
               </Link>
+              
+              {user && (
+                <DropdownMenu>
+                  <DropdownMenuTrigger asChild>
+                    <Button variant="ghost" className="relative h-8 w-8 rounded-full">
+                      <Avatar className="h-8 w-8">
+                        <AvatarImage src="/avatars/01.png" alt={user.name} />
+                        <AvatarFallback className="bg-slate-200 text-slate-600 font-bold">{user.name[0]}</AvatarFallback>
+                      </Avatar>
+                    </Button>
+                  </DropdownMenuTrigger>
+                  <DropdownMenuContent className="w-56" align="end" forceMount>
+                    <DropdownMenuLabel className="font-normal">
+                      <div className="flex flex-col space-y-1">
+                        <p className="text-sm font-medium leading-none">{user.name}</p>
+                        <p className="text-xs leading-none text-muted-foreground">
+                          {user.email}
+                        </p>
+                      </div>
+                    </DropdownMenuLabel>
+                    <DropdownMenuSeparator />
+                    <Link href="/my-page">
+                      <DropdownMenuItem className="cursor-pointer">
+                        <User className="mr-2 h-4 w-4" />
+                        <span>마이 페이지</span>
+                      </DropdownMenuItem>
+                    </Link>
+                    {user.type === 'admin' && (
+                       <Link href="/admin">
+                        <DropdownMenuItem className="cursor-pointer">
+                          <User className="mr-2 h-4 w-4" />
+                          <span>관리자 페이지</span>
+                        </DropdownMenuItem>
+                      </Link>
+                    )}
+                    <DropdownMenuSeparator />
+                    <DropdownMenuItem className="cursor-pointer text-red-600 focus:text-red-600" onClick={() => logout()}>
+                      <LogOut className="mr-2 h-4 w-4" />
+                      <span>로그아웃</span>
+                    </DropdownMenuItem>
+                  </DropdownMenuContent>
+                </DropdownMenu>
+              )}
             </div>
 
             {/* Mobile Menu */}
@@ -82,6 +145,17 @@ export function Layout({ children }: { children: React.ReactNode }) {
               </SheetTrigger>
               <SheetContent side="right" className="w-[300px] sm:w-[400px]">
                 <nav className="flex flex-col gap-4 mt-8">
+                  {user && (
+                     <div className="flex items-center gap-3 pb-4 border-b border-border">
+                       <Avatar>
+                        <AvatarFallback>{user.name[0]}</AvatarFallback>
+                       </Avatar>
+                       <div>
+                         <div className="font-bold">{user.name}</div>
+                         <div className="text-xs text-slate-500">{user.email}</div>
+                       </div>
+                     </div>
+                  )}
                   {navItems.map((item) => (
                     <Link key={item.href} href={item.href}>
                       <a onClick={() => setIsMobileMenuOpen(false)} className="text-lg font-medium py-2 border-b border-border">
@@ -93,9 +167,18 @@ export function Layout({ children }: { children: React.ReactNode }) {
                     <Link href="/sell">
                       <Button className="w-full font-bold">내 차 팔기</Button>
                     </Link>
-                    <Link href="/auth">
-                      <Button variant="outline" className="w-full">로그인</Button>
-                    </Link>
+                    {user ? (
+                      <>
+                        <Link href="/my-page">
+                          <Button variant="outline" className="w-full">마이 페이지</Button>
+                        </Link>
+                        <Button variant="destructive" className="w-full" onClick={() => logout()}>로그아웃</Button>
+                      </>
+                    ) : (
+                      <Link href="/auth">
+                        <Button variant="outline" className="w-full">로그인</Button>
+                      </Link>
+                    )}
                   </div>
                 </nav>
               </SheetContent>
@@ -127,10 +210,10 @@ export function Layout({ children }: { children: React.ReactNode }) {
             <div>
               <h3 className="text-white font-bold mb-4 font-heading">바로가기</h3>
               <ul className="space-y-2 text-sm">
-                <li><a href="#" className="hover:text-primary transition-colors">매물 검색</a></li>
-                <li><a href="#" className="hover:text-primary transition-colors">내 차 팔기</a></li>
-                <li><a href="#" className="hover:text-primary transition-colors">커뮤니티</a></li>
-                <li><a href="#" className="hover:text-primary transition-colors">시세 정보</a></li>
+                <li><Link href="/search"><a className="hover:text-primary transition-colors">매물 검색</a></Link></li>
+                <li><Link href="/sell"><a className="hover:text-primary transition-colors">내 차 팔기</a></Link></li>
+                <li><Link href="/community"><a className="hover:text-primary transition-colors">커뮤니티</a></Link></li>
+                <li><Link href="/market-price"><a className="hover:text-primary transition-colors">시세 정보</a></Link></li>
               </ul>
             </div>
 

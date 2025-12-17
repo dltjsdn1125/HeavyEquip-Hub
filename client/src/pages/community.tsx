@@ -7,10 +7,17 @@ import { MessageSquare, ThumbsUp, Eye, Search, Edit3 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { useState } from "react";
 import { cn } from "@/lib/utils";
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger, DialogFooter } from "@/components/ui/dialog";
+import { Label } from "@/components/ui/label";
+import { Textarea } from "@/components/ui/textarea";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { useToast } from "@/hooks/use-toast";
 
 export default function CommunityPage() {
   const [activeCategory, setActiveCategory] = useState<string>("all");
   const [searchQuery, setSearchQuery] = useState("");
+  const { toast } = useToast();
+  const [isWriteOpen, setIsWriteOpen] = useState(false);
 
   const filteredPosts = POSTS.filter(post => {
     const matchesCategory = activeCategory === "all" || post.category === activeCategory;
@@ -27,6 +34,15 @@ export default function CommunityPage() {
     { id: "jobs", label: "구인/구직" },
   ];
 
+  const handleSubmitPost = (e: React.FormEvent) => {
+    e.preventDefault();
+    setIsWriteOpen(false);
+    toast({
+      title: "게시글 등록 완료",
+      description: "새로운 글이 등록되었습니다.",
+    });
+  };
+
   return (
     <Layout>
       <div className="bg-slate-50 min-h-screen pb-16">
@@ -37,9 +53,49 @@ export default function CommunityPage() {
                 <h1 className="text-3xl font-heading font-bold text-slate-900">커뮤니티</h1>
                 <p className="text-slate-500 mt-2">중장비 정보 공유와 시세 토론의 장</p>
               </div>
-              <Button className="gap-2 font-bold">
-                <Edit3 className="w-4 h-4" /> 글쓰기
-              </Button>
+              
+              <Dialog open={isWriteOpen} onOpenChange={setIsWriteOpen}>
+                <DialogTrigger asChild>
+                  <Button className="gap-2 font-bold">
+                    <Edit3 className="w-4 h-4" /> 글쓰기
+                  </Button>
+                </DialogTrigger>
+                <DialogContent className="sm:max-w-[600px]">
+                  <DialogHeader>
+                    <DialogTitle>새 게시글 작성</DialogTitle>
+                    <DialogDescription>
+                      커뮤니티 가이드라인을 준수하여 글을 작성해주세요.
+                    </DialogDescription>
+                  </DialogHeader>
+                  <form onSubmit={handleSubmitPost} className="space-y-4 py-4">
+                    <div className="space-y-2">
+                      <Label htmlFor="category">카테고리</Label>
+                      <Select defaultValue="free">
+                        <SelectTrigger>
+                          <SelectValue placeholder="카테고리 선택" />
+                        </SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value="free">자유게시판</SelectItem>
+                          <SelectItem value="price">시세문의</SelectItem>
+                          <SelectItem value="maintenance">정비/부품</SelectItem>
+                          <SelectItem value="jobs">구인/구직</SelectItem>
+                        </SelectContent>
+                      </Select>
+                    </div>
+                    <div className="space-y-2">
+                      <Label htmlFor="title">제목</Label>
+                      <Input id="title" placeholder="제목을 입력하세요" required />
+                    </div>
+                    <div className="space-y-2">
+                      <Label htmlFor="content">내용</Label>
+                      <Textarea id="content" placeholder="내용을 입력하세요" className="min-h-[200px]" required />
+                    </div>
+                    <DialogFooter>
+                      <Button type="submit" className="font-bold">등록하기</Button>
+                    </DialogFooter>
+                  </form>
+                </DialogContent>
+              </Dialog>
             </div>
           </div>
         </div>
@@ -96,7 +152,7 @@ export default function CommunityPage() {
               <div className="space-y-4">
                 {filteredPosts.length > 0 ? (
                   filteredPosts.map((post) => (
-                    <Card key={post.id} className="hover:border-primary/50 transition-colors cursor-pointer group">
+                    <Card key={post.id} className="hover:border-primary/50 transition-colors cursor-pointer group" onClick={() => toast({ title: "상세 보기", description: "게시글 상세 페이지로 이동합니다. (데모)" })}>
                       <CardContent className="p-6">
                         <div className="flex items-start justify-between">
                           <div className="flex-1 min-w-0 mr-4">
@@ -110,6 +166,9 @@ export default function CommunityPage() {
                           <div className="flex items-center gap-4 text-slate-400 text-sm shrink-0">
                              <div className="flex items-center gap-1">
                                <Eye className="w-4 h-4" /> {post.views}
+                             </div>
+                             <div className="flex items-center gap-1">
+                               <ThumbsUp className="w-4 h-4" /> 0
                              </div>
                              <div className="flex items-center gap-1 text-primary">
                                <MessageSquare className="w-4 h-4" /> {post.comments}

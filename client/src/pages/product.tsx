@@ -10,14 +10,17 @@ import {
   Share2, AlertTriangle, ShieldCheck, ChevronRight 
 } from "lucide-react";
 import { ProductCard } from "@/components/product-card";
-
 import { useToast } from "@/hooks/use-toast";
+import { useState } from "react";
 
 export default function ProductDetail() {
   const { id } = useParams();
   const { toast } = useToast();
-  const product = PRODUCTS.find(p => p.id === id) || PRODUCTS[0]; // Fallback to first item if not found
+  const product = PRODUCTS.find(p => p.id === id) || PRODUCTS[0]; 
   const similarProducts = PRODUCTS.filter(p => p.id !== product.id).slice(0, 4);
+
+  // Simple gallery state
+  const [activeImage, setActiveImage] = useState(product.imageUrl);
 
   const handleContact = () => {
     toast({
@@ -61,16 +64,20 @@ export default function ProductDetail() {
             <div className="lg:col-span-2 space-y-6">
               <div className="aspect-[4/3] bg-slate-100 rounded-xl overflow-hidden border border-border">
                 <img 
-                  src={product.imageUrl} 
+                  src={activeImage} 
                   alt={product.modelName} 
-                  className="w-full h-full object-cover"
+                  className="w-full h-full object-cover transition-opacity duration-300"
                 />
               </div>
               <div className="grid grid-cols-4 gap-4">
-                 {[1, 2, 3, 4].map((i) => (
-                   <div key={i} className="aspect-[4/3] bg-slate-100 rounded-lg overflow-hidden border border-border cursor-pointer hover:ring-2 hover:ring-primary">
+                 {[product.imageUrl, product.imageUrl, product.imageUrl, product.imageUrl].map((img, i) => (
+                   <div 
+                    key={i} 
+                    className={`aspect-[4/3] bg-slate-100 rounded-lg overflow-hidden border cursor-pointer ${activeImage === img ? 'ring-2 ring-primary border-primary' : 'border-border hover:ring-2 hover:ring-primary/50'}`}
+                    onClick={() => setActiveImage(img)}
+                   >
                      <img 
-                      src={product.imageUrl} 
+                      src={img} 
                       className="w-full h-full object-cover opacity-80 hover:opacity-100 transition-opacity" 
                      />
                    </div>

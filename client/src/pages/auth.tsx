@@ -2,14 +2,42 @@ import { Layout } from "@/components/layout";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardHeader } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Link, useLocation } from "wouter";
-import { CheckCircle2, Truck, User, Building2 } from "lucide-react";
+import { User, Building2 } from "lucide-react";
+import { useAuth } from "@/lib/use-auth";
+import { useState } from "react";
+import { useToast } from "@/hooks/use-toast";
 
 export default function AuthPage() {
   const [location, setLocation] = useLocation();
+  const { login } = useAuth();
+  const { toast } = useToast();
+  const [userType, setUserType] = useState<'individual' | 'dealer'>('individual');
+
+  const handleLogin = (e: React.FormEvent) => {
+    e.preventDefault();
+    // Mock login logic
+    login(userType);
+    toast({
+      title: "로그인 성공",
+      description: "환영합니다!",
+    });
+    setLocation('/my-page');
+  };
+
+  const handleSignup = (e: React.FormEvent) => {
+    e.preventDefault();
+    // Mock signup logic
+    login(userType);
+    toast({
+      title: "가입 완료",
+      description: "회원가입이 완료되어 자동 로그인되었습니다.",
+    });
+    setLocation('/my-page');
+  };
 
   return (
     <div className="min-h-screen bg-slate-100 flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
@@ -40,16 +68,16 @@ export default function AuthPage() {
               </TabsList>
               
               <TabsContent value="login">
-                <form className="space-y-4">
+                <form className="space-y-4" onSubmit={handleLogin}>
                   <div className="space-y-2">
                     <Label htmlFor="email">이메일</Label>
-                    <Input id="email" type="email" placeholder="name@example.com" />
+                    <Input id="email" type="email" placeholder="name@example.com" defaultValue="user@example.com" />
                   </div>
                   <div className="space-y-2">
                     <Label htmlFor="password">비밀번호</Label>
-                    <Input id="password" type="password" />
+                    <Input id="password" type="password" defaultValue="password" />
                   </div>
-                  <Button className="w-full font-bold h-10" onClick={(e) => { e.preventDefault(); setLocation('/my-page'); }}>
+                  <Button type="submit" className="w-full font-bold h-10">
                     로그인
                   </Button>
                   <div className="text-center text-xs text-slate-500 mt-4">
@@ -59,10 +87,14 @@ export default function AuthPage() {
               </TabsContent>
 
               <TabsContent value="signup">
-                <form className="space-y-4">
+                <form className="space-y-4" onSubmit={handleSignup}>
                   <div className="space-y-3 mb-6">
                     <Label className="text-base">회원 유형 선택</Label>
-                    <RadioGroup defaultValue="individual" className="grid grid-cols-2 gap-4">
+                    <RadioGroup 
+                      value={userType} 
+                      onValueChange={(val) => setUserType(val as 'individual' | 'dealer')} 
+                      className="grid grid-cols-2 gap-4"
+                    >
                       <div>
                         <RadioGroupItem value="individual" id="individual" className="peer sr-only" />
                         <Label
@@ -103,7 +135,7 @@ export default function AuthPage() {
                     <Input id="signup-phone" placeholder="010-0000-0000" />
                   </div>
 
-                  <Button className="w-full font-bold h-10 mt-4">
+                  <Button type="submit" className="w-full font-bold h-10 mt-4">
                     가입하기
                   </Button>
                 </form>
@@ -112,10 +144,10 @@ export default function AuthPage() {
           </CardHeader>
         </Card>
         
-        <div className="text-center">
-             <Link href="/admin">
-                <a className="text-xs text-slate-400 hover:text-slate-600">관리자 페이지로 이동 (데모용)</a>
-             </Link>
+        <div className="text-center space-y-2">
+             <div onClick={() => { login('admin'); setLocation('/admin'); }} className="cursor-pointer text-xs text-slate-400 hover:text-slate-600">
+               관리자 계정으로 로그인 (데모)
+             </div>
         </div>
       </div>
     </div>

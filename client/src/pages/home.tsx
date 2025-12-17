@@ -48,9 +48,15 @@ export default function Home() {
           
           <div className="mt-8 flex justify-center gap-4 text-sm font-medium text-slate-400 animate-in fade-in duration-1000 delay-300">
             <span>인기 검색어:</span>
-            <span className="text-white hover:text-primary cursor-pointer underline-offset-4 hover:underline">현대 5톤</span>
-            <span className="text-white hover:text-primary cursor-pointer underline-offset-4 hover:underline">두산 02</span>
-            <span className="text-white hover:text-primary cursor-pointer underline-offset-4 hover:underline">볼보 6W</span>
+            <Link href="/search?q=현대 5톤">
+               <span className="text-white hover:text-primary cursor-pointer underline-offset-4 hover:underline">현대 5톤</span>
+            </Link>
+            <Link href="/search?q=두산 02">
+               <span className="text-white hover:text-primary cursor-pointer underline-offset-4 hover:underline">두산 02</span>
+            </Link>
+            <Link href="/search?q=볼보 6W">
+               <span className="text-white hover:text-primary cursor-pointer underline-offset-4 hover:underline">볼보 6W</span>
+            </Link>
           </div>
         </div>
       </section>
