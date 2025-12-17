@@ -5,8 +5,28 @@ import { Input } from "@/components/ui/input";
 import { Card, CardContent } from "@/components/ui/card";
 import { MessageSquare, ThumbsUp, Eye, Search, Edit3 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
+import { useState } from "react";
+import { cn } from "@/lib/utils";
 
 export default function CommunityPage() {
+  const [activeCategory, setActiveCategory] = useState<string>("all");
+  const [searchQuery, setSearchQuery] = useState("");
+
+  const filteredPosts = POSTS.filter(post => {
+    const matchesCategory = activeCategory === "all" || post.category === activeCategory;
+    const matchesSearch = post.title.toLowerCase().includes(searchQuery.toLowerCase()) || 
+                          post.author.toLowerCase().includes(searchQuery.toLowerCase());
+    return matchesCategory && matchesSearch;
+  });
+
+  const categories = [
+    { id: "all", label: "전체글" },
+    { id: "free", label: "자유게시판" },
+    { id: "price", label: "시세문의" },
+    { id: "maintenance", label: "정비/부품" },
+    { id: "jobs", label: "구인/구직" },
+  ];
+
   return (
     <Layout>
       <div className="bg-slate-50 min-h-screen pb-16">
@@ -30,11 +50,21 @@ export default function CommunityPage() {
             <div className="w-full lg:w-64 shrink-0 space-y-4">
               <Card>
                 <CardContent className="p-4 space-y-2">
-                  <Button variant="ghost" className="w-full justify-start font-bold bg-slate-100 text-primary">전체글</Button>
-                  <Button variant="ghost" className="w-full justify-start text-slate-600">자유게시판</Button>
-                  <Button variant="ghost" className="w-full justify-start text-slate-600">시세문의</Button>
-                  <Button variant="ghost" className="w-full justify-start text-slate-600">정비/부품</Button>
-                  <Button variant="ghost" className="w-full justify-start text-slate-600">구인/구직</Button>
+                  {categories.map((cat) => (
+                    <Button
+                      key={cat.id}
+                      variant="ghost"
+                      onClick={() => setActiveCategory(cat.id)}
+                      className={cn(
+                        "w-full justify-start font-medium",
+                        activeCategory === cat.id 
+                          ? "bg-slate-100 text-primary font-bold" 
+                          : "text-slate-600 hover:text-slate-900 hover:bg-slate-50"
+                      )}
+                    >
+                      {cat.label}
+                    </Button>
+                  ))}
                 </CardContent>
               </Card>
 
@@ -53,62 +83,47 @@ export default function CommunityPage() {
             {/* Main Board */}
             <div className="flex-1 space-y-4">
               <div className="flex gap-2 mb-4">
-                <Input placeholder="검색어를 입력하세요" className="bg-white" />
+                <Input 
+                  placeholder="검색어를 입력하세요" 
+                  className="bg-white" 
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                />
                 <Button variant="outline"><Search className="w-4 h-4" /></Button>
               </div>
 
               {/* Post List */}
               <div className="space-y-4">
-                {POSTS.map((post) => (
-                  <Card key={post.id} className="hover:border-primary/50 transition-colors cursor-pointer">
-                    <CardContent className="p-6">
-                      <div className="flex items-start justify-between">
-                        <div>
-                          <div className="flex items-center gap-2 mb-2">
-                            <Badge variant="outline" className="bg-slate-50">{post.tag}</Badge>
-                            <span className="text-xs text-slate-400">{post.date}</span>
+                {filteredPosts.length > 0 ? (
+                  filteredPosts.map((post) => (
+                    <Card key={post.id} className="hover:border-primary/50 transition-colors cursor-pointer group">
+                      <CardContent className="p-6">
+                        <div className="flex items-start justify-between">
+                          <div className="flex-1 min-w-0 mr-4">
+                            <div className="flex items-center gap-2 mb-2">
+                              <Badge variant="outline" className="bg-slate-50 shrink-0">{post.tag}</Badge>
+                              <span className="text-xs text-slate-400">{post.date}</span>
+                            </div>
+                            <h3 className="text-lg font-bold text-slate-900 mb-2 group-hover:text-primary truncate">{post.title}</h3>
+                            <div className="text-sm text-slate-500">작성자: {post.author}</div>
                           </div>
-                          <h3 className="text-lg font-bold text-slate-900 mb-2 group-hover:text-primary">{post.title}</h3>
-                          <div className="text-sm text-slate-500">작성자: {post.author}</div>
-                        </div>
-                        <div className="flex items-center gap-4 text-slate-400 text-sm">
-                           <div className="flex items-center gap-1">
-                             <Eye className="w-4 h-4" /> {post.views}
-                           </div>
-                           <div className="flex items-center gap-1">
-                             <ThumbsUp className="w-4 h-4" /> 0
-                           </div>
-                           <div className="flex items-center gap-1 text-primary">
-                             <MessageSquare className="w-4 h-4" /> {post.comments}
-                           </div>
-                        </div>
-                      </div>
-                    </CardContent>
-                  </Card>
-                ))}
-                
-                {/* Duplicate for visual fill */}
-                {[1, 2, 3, 4].map((i) => (
-                   <Card key={`dup-${i}`} className="hover:border-primary/50 transition-colors cursor-pointer">
-                    <CardContent className="p-6">
-                      <div className="flex items-start justify-between">
-                        <div>
-                          <div className="flex items-center gap-2 mb-2">
-                            <Badge variant="outline" className="bg-slate-50">자유</Badge>
-                            <span className="text-xs text-slate-400">2024-12-10</span>
+                          <div className="flex items-center gap-4 text-slate-400 text-sm shrink-0">
+                             <div className="flex items-center gap-1">
+                               <Eye className="w-4 h-4" /> {post.views}
+                             </div>
+                             <div className="flex items-center gap-1 text-primary">
+                               <MessageSquare className="w-4 h-4" /> {post.comments}
+                             </div>
                           </div>
-                          <h3 className="text-lg font-bold text-slate-900 mb-2">굴삭기 자격증 실기 팁 공유합니다.</h3>
-                          <div className="text-sm text-slate-500">작성자: 김기사</div>
                         </div>
-                        <div className="flex items-center gap-4 text-slate-400 text-sm">
-                           <div className="flex items-center gap-1"><Eye className="w-4 h-4" /> 520</div>
-                           <div className="flex items-center gap-1"><ThumbsUp className="w-4 h-4" /> 12</div>
-                           <div className="flex items-center gap-1 text-primary"><MessageSquare className="w-4 h-4" /> 8</div>
-                        </div>
-                      </div>
-                    </CardContent>
-                  </Card>
-                ))}
+                      </CardContent>
+                    </Card>
+                  ))
+                ) : (
+                  <div className="text-center py-12 bg-white rounded-lg border border-dashed border-slate-300">
+                    <p className="text-slate-500">검색 결과가 없습니다.</p>
+                  </div>
+                )}
               </div>
 
               <div className="flex justify-center pt-8">

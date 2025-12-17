@@ -118,7 +118,8 @@ export const POSTS = [
     date: "2024-12-16",
     views: 142,
     comments: 5,
-    tag: "시세문의"
+    tag: "시세문의",
+    category: "price"
   },
   {
     id: 2,
@@ -127,7 +128,8 @@ export const POSTS = [
     date: "2024-12-15",
     views: 89,
     comments: 2,
-    tag: "정비"
+    tag: "정비/부품",
+    category: "maintenance"
   },
   {
     id: 3,
@@ -136,6 +138,77 @@ export const POSTS = [
     date: "2024-12-01",
     views: 1205,
     comments: 12,
-    tag: "공지"
+    tag: "공지",
+    category: "notice"
+  },
+  {
+    id: 4,
+    title: "경기도 화성 굴삭기 기사님 구합니다 (경력무관)",
+    author: "대박건설",
+    date: "2024-12-17",
+    views: 56,
+    comments: 3,
+    tag: "구인/구직",
+    category: "jobs"
+  },
+  {
+    id: 5,
+    title: "오늘 작업 현장 사진 공유합니다~ 날씨 좋네요",
+    author: "포크맨",
+    date: "2024-12-17",
+    views: 34,
+    comments: 8,
+    tag: "자유게시판",
+    category: "free"
+  },
+  {
+    id: 6,
+    title: "02 굴삭기 바가지 링크 핀 유격 수리비용",
+    author: "수리왕",
+    date: "2024-12-14",
+    views: 210,
+    comments: 4,
+    tag: "정비/부품",
+    category: "maintenance"
+  },
+  {
+    id: 7,
+    title: "2015년식 두산 140W 판매하면 얼마나 받을까요?",
+    author: "판매희망",
+    date: "2024-12-13",
+    views: 180,
+    comments: 15,
+    tag: "시세문의",
+    category: "price"
+  },
+  {
+    id: 8,
+    title: "내일 비온다는데 작업 쉬시나요들?",
+    author: "비오는날",
+    date: "2024-12-12",
+    views: 45,
+    comments: 22,
+    tag: "자유게시판",
+    category: "free"
+  },
+  {
+    id: 9,
+    title: "급하게 덤프 기사님 모십니다. (일당 당일지급)",
+    author: "급구맨",
+    date: "2024-12-11",
+    views: 320,
+    comments: 1,
+    tag: "구인/구직",
+    category: "jobs"
+  },
+  {
+    id: 10,
+    title: "요소수 경고등이 안꺼지는데 원인이 뭘까요?",
+    author: "김반장",
+    date: "2024-12-10",
+    views: 95,
+    comments: 6,
+    tag: "정비/부품",
+    category: "maintenance"
   }
 ];
