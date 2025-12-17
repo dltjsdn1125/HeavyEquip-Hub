@@ -238,9 +238,15 @@ export function Layout({ children }: { children: React.ReactNode }) {
           </div>
           <div className="border-t border-slate-800 pt-8 text-xs text-center md:text-left flex flex-col md:flex-row justify-between items-center">
             <p>&copy; 2025 HeavyMarket. All rights reserved.</p>
-            <div className="flex gap-4 mt-4 md:mt-0">
+            <div className="flex gap-4 mt-4 md:mt-0 items-center">
               <a href="#" className="hover:text-white">이용약관</a>
               <a href="#" className="hover:text-white">개인정보처리방침</a>
+              {/* Admin Login Button */}
+              {!user && (
+                  <Link href="/auth">
+                    <a className="text-slate-600 hover:text-slate-500 ml-4 transition-colors">관리자 로그인</a>
+                  </Link>
+              )}
             </div>
           </div>
         </div>
