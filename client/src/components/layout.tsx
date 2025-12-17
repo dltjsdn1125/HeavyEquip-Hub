@@ -112,17 +112,18 @@ export function Layout({ children }: { children: React.ReactNode }) {
                       </div>
                     </DropdownMenuLabel>
                     <DropdownMenuSeparator />
-                    <Link href="/my-page">
-                      <DropdownMenuItem className="cursor-pointer">
-                        <User className="mr-2 h-4 w-4" />
-                        <span>마이 페이지</span>
-                      </DropdownMenuItem>
-                    </Link>
-                    {user.type === 'admin' && (
+                    {user.type === 'admin' ? (
                        <Link href="/admin">
                         <DropdownMenuItem className="cursor-pointer">
                           <User className="mr-2 h-4 w-4" />
                           <span>관리자 페이지</span>
+                        </DropdownMenuItem>
+                      </Link>
+                    ) : (
+                      <Link href="/my-page">
+                        <DropdownMenuItem className="cursor-pointer">
+                          <User className="mr-2 h-4 w-4" />
+                          <span>마이 페이지</span>
                         </DropdownMenuItem>
                       </Link>
                     )}
@@ -169,9 +170,15 @@ export function Layout({ children }: { children: React.ReactNode }) {
                     </Link>
                     {user ? (
                       <>
-                        <Link href="/my-page">
-                          <Button variant="outline" className="w-full">마이 페이지</Button>
-                        </Link>
+                        {user.type === 'admin' ? (
+                          <Link href="/admin">
+                            <Button variant="outline" className="w-full">관리자 페이지</Button>
+                          </Link>
+                        ) : (
+                          <Link href="/my-page">
+                            <Button variant="outline" className="w-full">마이 페이지</Button>
+                          </Link>
+                        )}
                         <Button variant="destructive" className="w-full" onClick={() => logout()}>로그아웃</Button>
                       </>
                     ) : (
