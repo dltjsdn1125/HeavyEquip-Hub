@@ -62,9 +62,9 @@ export default function Home() {
       </section>
 
       {/* Stats / Trust Bar (Glassmorphism Style) */}
-      <section className="relative -mt-16 z-20 pb-12">
+      <section className="relative z-20 pb-12">
         <div className="container mx-auto px-4 max-w-7xl">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 text-center bg-white/70 backdrop-blur-lg border border-white/40 shadow-xl rounded-2xl p-8">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 text-center bg-white/70 backdrop-blur-lg border border-white/40 shadow-xl rounded-2xl p-8 -mt-8 md:-mt-16">
             <div className="flex flex-col items-center gap-2 p-4 border-b md:border-b-0 md:border-r border-slate-200/50 last:border-0">
               <div className="p-4 rounded-full bg-slate-50 text-slate-800 mb-2 shadow-sm border border-slate-100">
                 <TrendingUp className="w-8 h-8 stroke-[1.5]" />
