@@ -9,8 +9,25 @@ import {
 } from "lucide-react";
 import { Link } from "wouter";
 import { PRODUCTS, POSTS } from "@/lib/mock-data";
+import { useToast } from "@/hooks/use-toast";
 
 export default function AdminPage() {
+  const { toast } = useToast();
+
+  const handleBlock = () => {
+    toast({
+      title: "차단 완료",
+      description: "해당 사용자를 차단했습니다.",
+      variant: "destructive",
+    });
+  };
+
+  const handleReject = () => {
+     toast({
+      title: "반려 완료",
+      description: "신고 내역을 반려 처리했습니다.",
+    });
+  };
   return (
     <div className="min-h-screen bg-slate-100 flex font-sans">
       {/* Sidebar */}
@@ -152,8 +169,8 @@ export default function AdminPage() {
                         <h4 className="font-bold text-slate-800 text-sm">허위 매물 의심 신고</h4>
                         <p className="text-xs text-slate-600 mt-1">사용자 '김철수'님이 매물 #1024에 대해 신고했습니다. "가격이 너무 저렴하고 사진이 도용된 것 같습니다."</p>
                         <div className="mt-3 flex gap-2">
-                           <Button size="sm" variant="destructive" className="h-7 text-xs">차단 처리</Button>
-                           <Button size="sm" variant="outline" className="h-7 text-xs bg-white">반려</Button>
+                           <Button onClick={handleBlock} size="sm" variant="destructive" className="h-7 text-xs">차단 처리</Button>
+                           <Button onClick={handleReject} size="sm" variant="outline" className="h-7 text-xs bg-white">반려</Button>
                         </div>
                       </div>
                       <span className="text-xs text-slate-400 whitespace-nowrap">10분 전</span>

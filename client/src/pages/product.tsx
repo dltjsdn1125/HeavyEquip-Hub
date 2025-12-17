@@ -11,10 +11,34 @@ import {
 } from "lucide-react";
 import { ProductCard } from "@/components/product-card";
 
+import { useToast } from "@/hooks/use-toast";
+
 export default function ProductDetail() {
   const { id } = useParams();
+  const { toast } = useToast();
   const product = PRODUCTS.find(p => p.id === id) || PRODUCTS[0]; // Fallback to first item if not found
   const similarProducts = PRODUCTS.filter(p => p.id !== product.id).slice(0, 4);
+
+  const handleContact = () => {
+    toast({
+      title: "연락처 복사 완료",
+      description: `${product.seller.phone} 번호가 클립보드에 복사되었습니다.`,
+    });
+  };
+
+  const handleMessage = () => {
+    toast({
+      title: "문의 메시지 전송",
+      description: "판매자에게 '이 매물에 관심있습니다' 메시지를 보냈습니다.",
+    });
+  };
+
+  const handleAction = (action: string) => {
+    toast({
+      title: "알림",
+      description: `${action} 기능이 실행되었습니다.`,
+    });
+  };
 
   return (
     <Layout>
@@ -130,11 +154,11 @@ export default function ProductDetail() {
                     </div>
                     
                     <div className="space-y-3">
-                      <Button className="w-full h-12 text-lg font-bold gap-2">
+                      <Button onClick={handleContact} className="w-full h-12 text-lg font-bold gap-2">
                         <Phone className="w-5 h-5" />
                         {product.seller.phone}
                       </Button>
-                      <Button variant="outline" className="w-full h-12 text-lg font-bold gap-2">
+                      <Button onClick={handleMessage} variant="outline" className="w-full h-12 text-lg font-bold gap-2">
                         <MessageSquare className="w-5 h-5" />
                         문의하기
                       </Button>
@@ -144,15 +168,15 @@ export default function ProductDetail() {
 
                 {/* Utility Buttons */}
                 <div className="grid grid-cols-3 gap-3">
-                  <Button variant="ghost" className="flex flex-col h-auto py-3 gap-1 text-slate-600 hover:text-red-500 hover:bg-red-50">
+                  <Button onClick={() => handleAction("찜하기")} variant="ghost" className="flex flex-col h-auto py-3 gap-1 text-slate-600 hover:text-red-500 hover:bg-red-50">
                     <Heart className="w-5 h-5" />
                     <span className="text-xs">찜하기</span>
                   </Button>
-                  <Button variant="ghost" className="flex flex-col h-auto py-3 gap-1 text-slate-600">
+                  <Button onClick={() => handleAction("공유")} variant="ghost" className="flex flex-col h-auto py-3 gap-1 text-slate-600">
                     <Share2 className="w-5 h-5" />
                     <span className="text-xs">공유</span>
                   </Button>
-                  <Button variant="ghost" className="flex flex-col h-auto py-3 gap-1 text-slate-600 hover:text-orange-500 hover:bg-orange-50">
+                  <Button onClick={() => handleAction("신고")} variant="ghost" className="flex flex-col h-auto py-3 gap-1 text-slate-600 hover:text-orange-500 hover:bg-orange-50">
                     <AlertTriangle className="w-5 h-5" />
                     <span className="text-xs">신고</span>
                   </Button>

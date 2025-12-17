@@ -7,10 +7,30 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { Edit2, Trash2, Eye, TrendingUp, MoreHorizontal, PlusCircle, CheckCircle2 } from "lucide-react";
 import { PRODUCTS } from "@/lib/mock-data";
 import { Link } from "wouter";
+import { useToast } from "@/hooks/use-toast";
+import { useState } from "react";
 
 export default function MyPage() {
+  const { toast } = useToast();
   // Mocking "My Products" by taking a slice of the mock data
-  const myProducts = PRODUCTS.slice(0, 3);
+  const [myProducts, setMyProducts] = useState(PRODUCTS.slice(0, 3));
+
+  const handleDelete = (id: string) => {
+    if (confirm("정말로 이 매물을 삭제하시겠습니까?")) {
+      setMyProducts(prev => prev.filter(p => p.id !== id));
+      toast({
+        title: "삭제 완료",
+        description: "매물이 삭제되었습니다.",
+      });
+    }
+  };
+
+  const handleEdit = () => {
+    toast({
+      title: "수정 페이지 이동",
+      description: "매물 수정 페이지로 이동합니다. (데모)",
+    });
+  };
 
   return (
     <Layout>
@@ -141,10 +161,10 @@ export default function MyPage() {
                                 <TableCell className="text-slate-500 text-sm">2024.12.10</TableCell>
                                 <TableCell className="text-right">
                                   <div className="flex justify-end gap-2">
-                                    <Button variant="outline" size="icon" className="h-8 w-8 text-slate-500 hover:text-primary">
+                                    <Button onClick={handleEdit} variant="outline" size="icon" className="h-8 w-8 text-slate-500 hover:text-primary">
                                       <Edit2 className="w-4 h-4" />
                                     </Button>
-                                    <Button variant="outline" size="icon" className="h-8 w-8 text-slate-500 hover:text-red-500 hover:bg-red-50">
+                                    <Button onClick={() => handleDelete(product.id)} variant="outline" size="icon" className="h-8 w-8 text-slate-500 hover:text-red-500 hover:bg-red-50">
                                       <Trash2 className="w-4 h-4" />
                                     </Button>
                                   </div>

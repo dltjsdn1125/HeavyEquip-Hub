@@ -20,7 +20,15 @@ export function ProductCard({ product }: ProductCardProps) {
               className="object-cover w-full h-full transition-transform duration-500 group-hover:scale-105"
             />
             <div className="absolute top-3 right-3 z-10">
-              <button className="bg-white/90 p-2 rounded-full hover:bg-white hover:text-red-500 transition-colors shadow-sm">
+              <button 
+                onClick={(e) => {
+                  e.preventDefault();
+                  e.stopPropagation();
+                  // Mock functionality
+                  alert("찜 목록에 추가되었습니다.");
+                }}
+                className="bg-white/90 p-2 rounded-full hover:bg-white hover:text-red-500 transition-colors shadow-sm"
+              >
                 <Heart className="w-4 h-4" />
               </button>
             </div>
